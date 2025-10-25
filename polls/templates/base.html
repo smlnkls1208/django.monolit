@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Опросы</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        nav { margin-bottom: 20px; padding: 10px; background: #f0f0f0; }
+        .messages { margin-bottom: 15px; }
+        .messages .error { color: red; }
+        .messages .success { color: green; }
+        .profile-photo {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+        .question-photo {
+            max-width: 100%;
+            height: auto;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        {% if user.is_authenticated %}
+            <a href="{% url 'polls:index' %}">Главная</a> |
+            <a href="{% url 'polls:profile' %}">{{ user.username }}</a> |
+            <a href="{% url 'polls:question_add' %}">Создать опрос</a> |
+            <a href="{% url 'polls:logout' %}">Выйти</a>
+        {% else %}
+            <a href="{% url 'polls:index' %}">Главная</a> |
+            <a href="{% url 'polls:login' %}">Войти</a> |
+            <a href="{% url 'polls:register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

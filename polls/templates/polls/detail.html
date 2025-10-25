@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>{{ question.title }}</h1>
+<p><strong>{{ question.question_text }}</strong></p>
+<p>{{question.description}}</p>
+
+{% if question.photo %}
+    <img src="{{ question.photo.url }}" alt="Фото к опросу" class="question-photo">
+{% endif %}
+
+{% if already_voted %}
+    <p>Вы уже голосовали в этом опросе.</p>
+    <p><a href="{% url 'polls:results' question.id %}">Посмотреть результаты</a></p>
+{% elif not question.is_active %}
+    <p>Опрос завершён {{ question.expires_at|date:"d.m.Y H:i" }}.</p>
+    <p><a href="{% url 'polls:results' question.id %}">Результаты</a></p>
+{% else %}
+    <form method="post" action="{% url 'polls:vote' question.id %}">
+        {% csrf_token %}
+        <fieldset>
+            {% for choice in question.choice_set.all %}
+                <label>
+                    <input type="radio" name="choice" value="{{ choice.id }}" required>
+                    {{ choice.choice_text }}
+                </label><br>
+            {% endfor %}
+        </fieldset>
+        <button type="submit">Проголосовать</button>
+    </form>
+{% endif %}
+
+<br>
+<a href="{% url 'polls:index' %}">Назад</a>
+{% endblock %}

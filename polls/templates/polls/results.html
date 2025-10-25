@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h1>{{ question.title }}</h1>
+<p><em>{{ question.question_text }}</em></p>
+
+<h3>Результаты:</h3>
+<ul>
+{% for item in choices_with_percent %}
+    <li>
+        <strong>{{ item.choice.choice_text }}</strong> —
+        {{ item.votes }}
+        ({{ item.percent }}%)
+    </li>
+{% endfor %}
+</ul>
+
+<p>Всего голосов: {{ total_votes }}</p>
+
+<a href="{% url 'polls:detail' question.id %}">Проголосовать</a> |
+<a href="{% url 'polls:index' %}">Назад</a>
+{% endblock %}

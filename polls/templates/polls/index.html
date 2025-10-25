@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>Актуальные опросы</h2>
+
+{% if latest_question_list %}
+    <ul>
+        {% for question in latest_question_list %}
+            <li>
+                <strong><a href="{% url 'polls:detail' question.id %}">{{ question.title }}</a></strong><br>
+                <em>{{ question.question_text }}</em><br>
+                <small>До {{ question.expires_at|date:"d.m.Y H:i" }}</small>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Нет активных опросов.</p>
+{% endif %}
+{% endblock %}

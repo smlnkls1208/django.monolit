@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Создать опрос</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h3>Общие данные</h3>
+    {{ form.as_p }}
+
+    <h3>Варианты ответов (минимум 2)</h3>
+    <div id="choices">
+        <input type="text" name="choice_texts" placeholder="Вариант 1" required><br>
+        <input type="text" name="choice_texts" placeholder="Вариант 2" required><br>
+        <input type="text" name="choice_texts" placeholder="Вариант 3"><br>
+        <input type="text" name="choice_texts" placeholder="Вариант 4"><br>
+    </div>
+    <button type="submit">Создать опрос</button>
+</form>
+
+<a href="{% url 'polls:index' %}">Отмена</a>
+{% endblock %}
